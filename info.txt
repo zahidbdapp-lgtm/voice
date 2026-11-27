@@ -1,0 +1,7 @@
+\xef\xbb\xbfBangla Voice Typing / বাংলা ভয়েস টাইপিং
+
+• Ctrl+Space চাপলে শোনা শুরু/বন্ধ হবে।
+• বাংলা, বাংলা+English অথবা English বেছে নিন।
+• Word, Excel, PowerPoint, ব্রাউজার — যেকোনো জায়গায় কার্সারের স্থানে লেখা বসবে।
+• সম্পূর্ণ অফলাইন, কোনো API key লাগে না।
+• মুছতে চাইলে: Windows Settings → Apps → Installed apps → Bangla Voice Typing → Uninstall।

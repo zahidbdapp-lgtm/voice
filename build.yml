@@ -1,0 +1,38 @@
+name: Build Windows Installer
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Whisper model (small = faster, medium = more accurate)"
+        type: choice
+        default: small
+        options: [small, medium]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+      - name: Download offline model
+        shell: python
+        run: |
+          from huggingface_hub import snapshot_download
+          snapshot_download("Systran/faster-whisper-${{ inputs.model || 'small' }}", local_dir="model")
+      - name: Build app
+        run: >
+          pyinstaller --noconfirm --onedir --windowed --name BanglaVoiceTyping
+          --collect-all faster_whisper --collect-all ctranslate2
+          --collect-all onnxruntime --collect-all av --collect-all requests --collect-all huggingface_hub --collect-all tokenizers --collect-all certifi --collect-all charset_normalizer --collect-all idna --collect-all urllib3 --hidden-import requests
+          --icon assets\logo.ico --add-data "model;model" --add-data "assets;assets" app.py
+      - name: Build installer
+        run: |
+          choco install innosetup -y
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BanglaVoiceTyping-Setup
+          path: Output/*.exe
